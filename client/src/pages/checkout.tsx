@@ -13,13 +13,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { ArrowLeft, CreditCard } from "lucide-react";
+import type { Product, CartItem } from "@shared/schema";
 
 // Make sure to call `loadStripe` outside of a component's render to avoid
 // recreating the `Stripe` object on every render.
-if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
-  throw new Error('Missing required Stripe key: VITE_STRIPE_PUBLIC_KEY. Please set your Stripe publishable key.');
-}
-const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
+const stripePromise = import.meta.env.VITE_STRIPE_PUBLIC_KEY ? loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY) : null;
 
 const CheckoutForm = ({ total, onSuccess }: { total: number, onSuccess: () => void }) => {
   const stripe = useStripe();
@@ -215,7 +213,7 @@ export default function Checkout() {
     return null;
   }
 
-  const { data: cartItems = [], isLoading: cartLoading } = useQuery({
+  const { data: cartItems = [], isLoading: cartLoading } = useQuery<(CartItem & { product: Product })[]>({
     queryKey: ["/api/cart"],
     enabled: !isLoading && isAuthenticated,
   });
@@ -361,9 +359,25 @@ export default function Checkout() {
 
           {/* Checkout Form */}
           <div className="lg:col-span-2">
-            <Elements stripe={stripePromise} options={{ clientSecret }}>
-              <CheckoutForm total={grandTotal} onSuccess={handlePaymentSuccess} />
-            </Elements>
+            {stripePromise ? (
+              <Elements stripe={stripePromise} options={{ clientSecret }}>
+                <CheckoutForm total={grandTotal} onSuccess={handlePaymentSuccess} />
+              </Elements>
+            ) : (
+              <Card>
+                <CardContent className="p-6 text-center">
+                  <CreditCard className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
+                  <h3 className="text-lg font-semibold mb-2">Payment Configuration Required</h3>
+                  <p className="text-muted-foreground mb-4">
+                    Stripe payment processing is not configured. Please contact the administrator to set up payment processing.
+                  </p>
+                  <Button variant="outline" onClick={() => window.location.href = "/"}>
+                    <ArrowLeft className="w-4 h-4 mr-2" />
+                    Continue Shopping
+                  </Button>
+                </CardContent>
+              </Card>
+            )}
           </div>
         </div>
       </main>

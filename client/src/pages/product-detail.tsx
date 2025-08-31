@@ -9,12 +9,13 @@ import Header from "@/components/header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Heart, ShoppingCart, Star, ArrowLeft } from "lucide-react";
-import type { Product } from "@shared/schema";
+import { Heart, ShoppingCart, Star, ArrowLeft, Lock, RotateCcw, Truck, Shield } from "lucide-react";
+import type { Product, CartItem } from "@shared/schema";
 
 export default function ProductDetail() {
   const { id } = useParams();
   const [quantity, setQuantity] = useState(1);
+  const [isCartOpen, setIsCartOpen] = useState(false);
   const { isAuthenticated, isLoading } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -24,7 +25,7 @@ export default function ProductDetail() {
     enabled: !!id,
   });
 
-  const { data: cartItems = [] } = useQuery({
+  const { data: cartItems = [] } = useQuery<(CartItem & { product: Product })[]>({
     queryKey: ["/api/cart"],
     enabled: !isLoading && isAuthenticated,
   });

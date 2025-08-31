@@ -41,7 +41,7 @@ export default function Header({
         <div className="flex items-center justify-between py-2 text-sm text-muted-foreground border-b border-border">
           <div className="flex items-center space-x-4">
             <span data-testid="text-phone"><Phone className="w-3 h-3 inline mr-1" /> +1 (555) 123-4567</span>
-            <span data-testid="text-email"><Mail className="w-3 h-3 inline mr-1" /> support@honorshop.com</span>
+            <span data-testid="text-email"><Mail className="w-3 h-3 inline mr-1" /> support@marketly.com</span>
           </div>
           <div className="flex items-center space-x-4">
             <span data-testid="text-free-shipping">Free shipping on orders over $50</span>
@@ -66,7 +66,7 @@ export default function Header({
               onClick={() => window.location.href = "/"}
               data-testid="text-brand-logo"
             >
-              Honor Shop Market
+              Marketly
             </h1>
             <nav className="hidden md:flex space-x-6">
               <a href="/" className="hover:text-primary transition-colors" data-testid="link-nav-home">Home</a>

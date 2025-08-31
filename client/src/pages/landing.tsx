@@ -59,7 +59,7 @@ export default function Landing() {
           <div className="flex items-center justify-between py-2 text-sm text-muted-foreground border-b border-border">
             <div className="flex items-center space-x-4">
               <span><Phone className="w-3 h-3 inline mr-1" /> +1 (555) 123-4567</span>
-              <span><Mail className="w-3 h-3 inline mr-1" /> support@honorshop.com</span>
+              <span><Mail className="w-3 h-3 inline mr-1" /> support@marketly.com</span>
             </div>
             <div className="flex items-center space-x-4">
               <span>Free shipping on orders over $50</span>
@@ -76,7 +76,7 @@ export default function Landing() {
           {/* Main Header */}
           <div className="flex items-center justify-between py-4">
             <div className="flex items-center">
-              <h1 className="text-2xl font-bold text-primary mr-8" data-testid="text-brand-name">Honor Shop Market</h1>
+              <h1 className="text-2xl font-bold text-primary mr-8" data-testid="text-brand-name">Marketly</h1>
               <nav className="hidden md:flex space-x-6">
                 <a href="#" className="hover:text-primary transition-colors" data-testid="link-home">Home</a>
                 <a href="#" className="hover:text-primary transition-colors" data-testid="link-categories">Categories</a>
@@ -138,7 +138,7 @@ export default function Landing() {
       {/* Hero Section */}
       <section className="bg-gradient-to-r from-primary to-accent text-primary-foreground py-16">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-5xl font-bold mb-4" data-testid="text-hero-title">Welcome to Honor Shop Market</h2>
+          <h2 className="text-5xl font-bold mb-4" data-testid="text-hero-title">Welcome to Marketly</h2>
           <p className="text-xl mb-8" data-testid="text-hero-subtitle">Discover amazing products at unbeatable prices</p>
           <div className="flex justify-center space-x-4">
             <Button 
@@ -264,7 +264,7 @@ export default function Landing() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div>
-              <h3 className="text-xl font-bold text-primary mb-4" data-testid="text-footer-brand">Honor Shop Market</h3>
+              <h3 className="text-xl font-bold text-primary mb-4" data-testid="text-footer-brand">Marketly</h3>
               <p className="text-sm mb-4">Your trusted e-commerce destination for quality products at competitive prices.</p>
             </div>
             <div>
@@ -302,7 +302,7 @@ export default function Landing() {
             </div>
           </div>
           <div className="border-t border-border mt-8 pt-8 text-center text-sm">
-            <p>&copy; 2024 Honor Shop Market. All rights reserved. | Privacy Policy | Terms of Service</p>
+            <p>&copy; 2024 Marketly. All rights reserved. | Privacy Policy | Terms of Service</p>
           </div>
         </div>
       </footer>

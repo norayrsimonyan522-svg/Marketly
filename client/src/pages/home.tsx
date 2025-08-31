@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { isUnauthorizedError } from "@/lib/authUtils";
-import type { Product, Category } from "@shared/schema";
+import type { Product, Category, CartItem } from "@shared/schema";
 
 export default function Home() {
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -44,7 +44,7 @@ export default function Home() {
     enabled: !isLoading && isAuthenticated,
   });
 
-  const { data: cartItems = [], refetch: refetchCart } = useQuery({
+  const { data: cartItems = [], refetch: refetchCart } = useQuery<(CartItem & { product: Product })[]>({
     queryKey: ["/api/cart"],
     enabled: !isLoading && isAuthenticated,
   });

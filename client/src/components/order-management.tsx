@@ -6,7 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Eye, Package, Truck, CheckCircle } from "lucide-react";
+import { Eye, Package, Truck, CheckCircle, X } from "lucide-react";
 import type { Order } from "@shared/schema";
 
 const statusConfig = {
@@ -110,7 +110,7 @@ export default function OrderManagement() {
                         </Badge>
                       </TableCell>
                       <TableCell data-testid={`text-order-date-${order.id}`}>
-                        {formatDate(order.createdAt)}
+                        {formatDate(order.createdAt || new Date().toISOString())}
                       </TableCell>
                       <TableCell>
                         <div className="flex items-center space-x-2">

@@ -195,7 +195,7 @@ export default function ProductForm() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>Category</FormLabel>
-                        <Select onValueChange={field.onChange} value={field.value}>
+                        <Select onValueChange={field.onChange} value={field.value ?? ""}>
                           <FormControl>
                             <SelectTrigger data-testid="select-product-category">
                               <SelectValue placeholder="Select a category" />
@@ -222,7 +222,7 @@ export default function ProductForm() {
                     <FormItem>
                       <FormLabel>Description</FormLabel>
                       <FormControl>
-                        <Textarea {...field} data-testid="textarea-product-description" />
+                        <Textarea {...field} value={field.value ?? ""} data-testid="textarea-product-description" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -251,7 +251,7 @@ export default function ProductForm() {
                       <FormItem>
                         <FormLabel>Original Price ($)</FormLabel>
                         <FormControl>
-                          <Input type="number" step="0.01" {...field} data-testid="input-product-original-price" />
+                          <Input type="number" step="0.01" {...field} value={field.value ?? ""} data-testid="input-product-original-price" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -267,7 +267,8 @@ export default function ProductForm() {
                         <FormControl>
                           <Input 
                             type="number" 
-                            {...field} 
+                            {...field}
+                            value={field.value ?? ""}
                             onChange={(e) => field.onChange(parseInt(e.target.value) || 0)}
                             data-testid="input-product-inventory"
                           />
@@ -285,7 +286,7 @@ export default function ProductForm() {
                     <FormItem>
                       <FormLabel>Image URL</FormLabel>
                       <FormControl>
-                        <Input {...field} placeholder="https://example.com/image.jpg" data-testid="input-product-image-url" />
+                        <Input {...field} value={field.value ?? ""} placeholder="https://example.com/image.jpg" data-testid="input-product-image-url" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

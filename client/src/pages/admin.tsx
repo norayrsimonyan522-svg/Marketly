@@ -5,12 +5,13 @@ import { useToast } from "@/hooks/use-toast";
 import Header from "@/components/header";
 import ProductForm from "@/components/product-form";
 import OrderManagement from "@/components/order-management";
+import ShoppingCart from "@/components/shopping-cart";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { DollarSign, ShoppingBag, Package, Users, Plus, Edit, BarChart3, Settings, AlertTriangle } from "lucide-react";
-import type { Product, Order } from "@shared/schema";
+import type { Product, Order, CartItem } from "@shared/schema";
 
 export default function Admin() {
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -40,7 +41,7 @@ export default function Admin() {
     enabled: !isLoading && isAuthenticated,
   });
 
-  const { data: cartItems = [] } = useQuery({
+  const { data: cartItems = [] } = useQuery<(CartItem & { product: Product })[]>({
     queryKey: ["/api/cart"],
     enabled: !isLoading && isAuthenticated,
   });

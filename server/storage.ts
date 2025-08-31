@@ -54,7 +54,7 @@ export interface IStorage {
   // Order operations
   getOrders(userId?: string): Promise<(Order & { orderItems: (OrderItem & { product: Product })[] })[]>;
   getOrder(id: string): Promise<(Order & { orderItems: (OrderItem & { product: Product })[] }) | undefined>;
-  createOrder(order: InsertOrder, items: InsertOrderItem[]): Promise<Order>;
+  createOrder(order: InsertOrder, items: Omit<InsertOrderItem, 'orderId'>[]): Promise<Order>;
   updateOrderStatus(id: string, status: string): Promise<Order>;
 
   // Wishlist operations
@@ -123,14 +123,14 @@ export class DatabaseStorage implements IStorage {
 
   // Product operations
   async getProducts(filters?: { categoryId?: string; search?: string; priceRange?: string; sortBy?: string }): Promise<Product[]> {
-    let query = db.select().from(products).where(eq(products.isActive, true));
+    const whereConditions = [eq(products.isActive, true)];
 
     if (filters?.categoryId) {
-      query = query.where(eq(products.categoryId, filters.categoryId));
+      whereConditions.push(eq(products.categoryId, filters.categoryId));
     }
 
     if (filters?.search) {
-      query = query.where(
+      whereConditions.push(
         sql`${products.name} ILIKE ${`%${filters.search}%`} OR ${products.description} ILIKE ${`%${filters.search}%`}`
       );
     }
@@ -138,38 +138,43 @@ export class DatabaseStorage implements IStorage {
     if (filters?.priceRange) {
       switch (filters.priceRange) {
         case "0-50":
-          query = query.where(sql`${products.price} BETWEEN 0 AND 50`);
+          whereConditions.push(sql`${products.price} BETWEEN 0 AND 50`);
           break;
         case "50-100":
-          query = query.where(sql`${products.price} BETWEEN 50 AND 100`);
+          whereConditions.push(sql`${products.price} BETWEEN 50 AND 100`);
           break;
         case "100-200":
-          query = query.where(sql`${products.price} BETWEEN 100 AND 200`);
+          whereConditions.push(sql`${products.price} BETWEEN 100 AND 200`);
           break;
         case "200+":
-          query = query.where(sql`${products.price} > 200`);
+          whereConditions.push(sql`${products.price} > 200`);
           break;
       }
     }
 
+    let orderBy;
     switch (filters?.sortBy) {
       case "price-asc":
-        query = query.orderBy(asc(products.price));
+        orderBy = asc(products.price);
         break;
       case "price-desc":
-        query = query.orderBy(desc(products.price));
+        orderBy = desc(products.price);
         break;
       case "rating":
-        query = query.orderBy(desc(products.rating));
+        orderBy = desc(products.rating);
         break;
       case "newest":
-        query = query.orderBy(desc(products.createdAt));
+        orderBy = desc(products.createdAt);
         break;
       default:
-        query = query.orderBy(desc(products.createdAt));
+        orderBy = desc(products.createdAt);
     }
 
-    return await query;
+    return await db
+      .select()
+      .from(products)
+      .where(and(...whereConditions))
+      .orderBy(orderBy);
   }
 
   async getProduct(id: string): Promise<Product | undefined> {
@@ -231,7 +236,7 @@ export class DatabaseStorage implements IStorage {
       // Update quantity
       const [updatedItem] = await db
         .update(cartItems)
-        .set({ quantity: existingItem.quantity + item.quantity })
+        .set({ quantity: (existingItem.quantity || 0) + (item.quantity || 0) })
         .where(eq(cartItems.id, existingItem.id))
         .returning();
       return updatedItem;
@@ -311,7 +316,7 @@ export class DatabaseStorage implements IStorage {
     return { ...order, orderItems: items };
   }
 
-  async createOrder(order: InsertOrder, items: InsertOrderItem[]): Promise<Order> {
+  async createOrder(order: InsertOrder, items: Omit<InsertOrderItem, 'orderId'>[]): Promise<Order> {
     const [newOrder] = await db.insert(orders).values(order).returning();
     
     await db.insert(orderItems).values(
